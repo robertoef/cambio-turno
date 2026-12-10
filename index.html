@@ -20,7 +20,7 @@ button{font:inherit;color:inherit}
 
 #nieve{position:fixed;inset:0;pointer-events:none;z-index:0}
 
-.pagina{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto auto auto auto;padding:var(--borde)}
+.pagina{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto auto auto auto;grid-template-columns:minmax(0,1fr);padding:var(--borde)}
 
 /* ---------- Logo ---------- */
 .top{display:flex;justify-content:center;padding-top:clamp(4px,1.5vh,18px)}
@@ -86,7 +86,7 @@ a.ag:hover .ag-tit{text-decoration:underline;text-underline-offset:3px}
 .pronto b{font-weight:400;letter-spacing:.24em;font-size:8.5px;text-transform:uppercase;color:var(--faint);margin-right:8px}
 
 /* ---------- Escaparate de eventos ---------- */
-.escaparate{margin:0 calc(var(--borde) * -1) clamp(64px,11vh,120px);opacity:0;animation:aparece 1s .9s forwards}
+.escaparate{min-width:0;margin:0 calc(var(--borde) * -1) clamp(64px,11vh,120px);opacity:0;animation:aparece 1s .9s forwards}
 .esc-cab{display:flex;justify-content:space-between;align-items:flex-end;padding:0 var(--borde);margin-bottom:18px}
 .esc-tit{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--soft)}
 .esc-tit b{font-weight:400;color:var(--ink);margin-right:14px}
@@ -98,19 +98,28 @@ a.ag:hover .ag-tit{text-decoration:underline;text-underline-offset:3px}
 .esc-pista{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--borde);padding:0 var(--borde) 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .esc-pista::-webkit-scrollbar{display:none}
 .esc-pista::after{content:"";flex:0 0 1px}
-.vit{flex:0 0 clamp(240px,23vw,320px);scroll-snap-align:start;text-decoration:none;color:inherit;cursor:pointer}
-.vit-img{position:relative;aspect-ratio:4/5;background:var(--warm);overflow:hidden;display:grid;place-items:center}
-.vit-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
-.vit-img svg{width:44%;height:44%;overflow:visible;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
-.vit-img svg *{fill:none;stroke:var(--ink);stroke-width:1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.vit:hover .vit-img img,.vit:hover .vit-img svg{transform:scale(1.06)}
-.vit-nuevo{position:absolute;top:14px;left:14px;background:var(--acento);color:#fff;font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;padding:5px 9px 4px}
-.vit-pie{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 2px 0}
-.vit-nom{font-size:15px;font-weight:300;line-height:1.25}
-.vit-fec{font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
-.vit-nov{display:block;padding:6px 2px 0;font-size:12px;color:var(--acento);line-height:1.4}
-.vit-nov::before{content:"— "}
-.vit:hover .vit-nom{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.vit:first-child{margin-left:auto}
+.vit:last-child{margin-right:auto}
+.escaparate.cabe .esc-cab{justify-content:center}
+.escaparate.cabe .esc-nav,.escaparate.cabe .esc-barra{visibility:hidden}
+.vit{flex:0 0 clamp(200px,calc((100vw - 2 * var(--borde) - (var(--n,4) - 1) * 20px - 26px) / var(--n,4)),300px);scroll-snap-align:start;text-decoration:none;color:inherit;cursor:pointer}
+.vit-card{position:relative;aspect-ratio:4 / 5;background:#f4f0ea;padding:20px 22px 22px;display:flex;flex-direction:column;overflow:hidden;transition:background .5s,transform .6s cubic-bezier(.2,.7,.1,1)}
+.vit-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vt-top{display:flex;justify-content:space-between;align-items:flex-start}
+.vt-num{font-size:9.5px;letter-spacing:.3em;color:var(--soft);padding-top:6px}
+.vit-nuevo{background:var(--acento);color:#fff;font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;padding:5px 9px 4px}
+.vt-ico{width:54px;height:54px;border-radius:50%;border:1px solid rgba(17,17,17,.18);display:grid;place-items:center;background:#fff;transition:transform .8s cubic-bezier(.2,.7,.1,1),border-color .4s}
+.vt-ico svg{width:34px;height:34px;overflow:visible}
+.vt-ico svg *{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.vt-nom{margin-top:auto;font-weight:300;font-size:clamp(26px,2.3vw,34px);line-height:1.04;letter-spacing:-.025em;color:var(--ink)}
+.vt-nom em{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;font-size:1.12em;letter-spacing:-.01em;color:var(--acento)}
+.vt-pie{margin-top:18px;padding-top:12px;border-top:1px solid rgba(17,17,17,.75);display:flex;flex-direction:column;gap:6px}
+.vt-fecha{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.vt-est{display:inline-flex;align-items:center;gap:7px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.vt-est::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor}
+.vt-est.vivo{color:var(--acento)}
+.vit:hover .vit-card{background:#ece5da;transform:translateY(-4px)}
+.vit:hover .vt-ico{transform:rotate(-10deg) scale(1.06);border-color:var(--ink)}
 .esc-barra{margin:22px var(--borde) 0;height:1px;background:var(--line);position:relative}
 .esc-barra i{position:absolute;left:0;top:0;height:1px;background:var(--ink);transition:left .3s,width .3s}
 
@@ -121,6 +130,8 @@ a.ag:hover .ag-tit{text-decoration:underline;text-underline-offset:3px}
 .bola svg{display:block;width:100%;height:auto;overflow:visible}
 .bola:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
 .asis-nombre{margin-top:8px;font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--soft);animation:aparece .6s 1.2s both}
+/* al pasar el ratón la bola deja de balancearse, para que sea fácil de pulsar */
+.asis:hover,.asis:has(.bola:focus-visible){animation-play-state:paused}
 .asis.salta .bola svg{animation:salto .7s cubic-bezier(.3,1.6,.5,1)}
 .ojos{transition:transform .5s}
 .asis.mira .ojos{transform:translateY(2px)}
@@ -143,15 +154,121 @@ a.ag:hover .ag-tit{text-decoration:underline;text-underline-offset:3px}
 .c-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding:12px 0 14px;border-top:1px solid var(--line);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
 .c-pie a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:1px}
 .c-puntos{display:flex;gap:5px}
-.c-puntos button{width:14px;height:9px;border:0;background:none;cursor:pointer;position:relative}
-.c-puntos button::after{content:"";position:absolute;left:0;right:0;top:4px;height:1px;background:var(--line)}
+.c-nav{display:flex;align-items:center;gap:4px}
+.c-flecha{background:none;border:0;cursor:pointer;font-size:18px;font-weight:300;line-height:1;padding:2px 6px;color:var(--soft)}
+.c-flecha:hover{color:var(--ink)}
+.c-puntos button{width:14px;height:20px;border:0;background:none;cursor:pointer;position:relative}
+.c-puntos button::after{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--line)}
 .c-puntos button.on::after{background:var(--ink)}
 .c-prog{position:absolute;left:-1px;bottom:-1px;height:1px;background:var(--ink);width:0}
+
+/* ---------- Panel Cesta de Navidad ---------- */
+.ces{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px 16px;background:rgba(17,17,17,.42);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.ces.on{opacity:1;visibility:visible}
+.ces-in{position:relative;width:min(620px,100%);max-height:calc(100svh - 48px);overflow:auto;background:#fff;padding:clamp(28px,5vw,48px);transform:translateY(18px) scale(.98);transition:transform .55s cubic-bezier(.2,.7,.1,1)}
+.ces.on .ces-in{transform:none}
+.ces-x{position:absolute;top:10px;right:12px;background:none;border:0;cursor:pointer;font-size:28px;font-weight:200;line-height:1;padding:6px 10px;color:var(--ink)}
+.ces-k{padding-right:34px;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--soft)}
+.ces-t{margin-top:12px;font-weight:200;font-size:clamp(34px,5vw,52px);line-height:1;letter-spacing:-.035em}
+.ces-t em{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:300;letter-spacing:-.01em;color:var(--acento)}
+.ces-pasos{list-style:none;margin-top:30px;border-top:1px solid var(--ink)}
+.ces-pasos li{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.ces-n{font-weight:200;font-size:40px;letter-spacing:-.04em;line-height:.9;color:var(--acento)}
+.ces-pt{font-size:17px;font-weight:400;line-height:1.25}
+.ces-pd{margin-top:6px;font-size:14px;line-height:1.55;color:#3a3a3a}
+.ces-dest{display:inline-block;margin-top:10px;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--acento);border:1px solid var(--acento);padding:6px 10px 5px}
+.ces-btn{display:inline-block;margin-top:12px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:11px 16px 10px;transition:background .3s,color .3s}
+.ces-btn:hover{background:var(--ink);color:#fff}
+@media (max-width:560px){.ces-btn,.ces-dest{letter-spacing:.12em}}
+/* Reservas del Mercadillo: fases */
+.fases{display:grid;gap:14px;margin-top:26px}
+.fase{position:relative;border:1px solid var(--ink);background:#fff;padding:20px 22px 20px}
+.fase.on{background:#f4f0ea}
+.fase-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 12px}
+.fase-k{white-space:nowrap;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--soft)}
+.fase-k b{color:var(--acento);font-weight:500}
+.fase-st{flex:none;font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:5px 9px 4px;border:1px solid var(--ink)}
+.fase.on .fase-st{background:var(--acento);border-color:var(--acento);color:#fff}
+.fase.fin .fase-st{color:var(--soft);border-color:var(--line)}
+.fase-dias{margin-top:12px;font-weight:200;font-size:clamp(30px,6vw,40px);line-height:1;letter-spacing:-.035em}
+.fase-dias em{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;color:var(--acento);letter-spacing:-.01em}
+.fase-quien{margin-top:6px;font-size:15px;color:#333}
+.fase-abre{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:#444}
+.fase-abre b{font-weight:500;color:var(--ink)}
+.fase .ces-btn{margin-top:14px;background:var(--ink);color:#fff}
+.fase .ces-btn:hover{background:var(--acento);border-color:var(--acento)}
+.fase-ojo{margin-top:14px;padding:16px 18px;border-left:3px solid var(--acento);background:#f4f0ea;font-size:14px;line-height:1.55;color:#333}
+.fase-ojo b{font-weight:500;color:var(--ink)}
+.ces-pasos:empty{display:none}
+.decimo{position:relative;display:grid;grid-template-columns:74px 1fr;margin-top:26px;border:1px solid var(--ink);background:#f7f2e9}
+.decimo::before,.decimo::after{content:"";position:absolute;left:66px;width:16px;height:16px;border-radius:50%;background:#fff;border:1px solid var(--ink)}
+.decimo::before{top:-9px;clip-path:inset(50% 0 0 0)}
+.decimo::after{bottom:-9px;clip-path:inset(0 0 50% 0)}
+.dec-talon{border-right:1px dashed var(--ink);display:grid;place-items:center}
+.dec-talon span{transform:rotate(-90deg);white-space:nowrap;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+.dec-cuerpo{padding:18px 22px 16px}
+.dec-k{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+.dec-num{margin-top:6px;font-weight:200;font-size:clamp(56px,10vw,86px);letter-spacing:.06em;line-height:1;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.dec-pie{margin-top:8px;font-size:11px;letter-spacing:.06em;color:var(--acento)}
+.ces-cierre{margin-top:24px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:34px;line-height:1;color:var(--acento)}
+.ces-cierre:empty{display:none}
+.ces-ok{margin-top:26px;background:var(--ink);color:#fff;border:0;cursor:pointer;font:inherit;font-size:10px;letter-spacing:.28em;text-transform:uppercase;padding:14px 26px}
+.ces-ok:hover{background:var(--acento)}
+/* Unboxing: qué lleva la cesta */
+.unbox{position:relative;display:block;width:100%;margin-top:20px;padding:64px 0 0;background:none;border:0;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.ub-tapa{position:absolute;left:-8px;right:-8px;top:64px;height:30px;background:#f4f0ea;border:1px solid var(--ink);z-index:2;transform-origin:12% 100%;transition:transform .7s cubic-bezier(.3,1.4,.4,1)}
+.ub-caja{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:150px;margin-top:29px;padding:24px 24px 20px calc(16% + 46px);background:#f4f0ea;border:1px solid var(--ink)}
+.ub-cinta{position:absolute;top:0;bottom:0;left:16%;width:18px;background:var(--acento)}
+.ub-tapa .ub-cinta{left:calc(16% + 8px)}
+.ub-lazo{position:absolute;left:calc(16% + 17px);bottom:100%;width:74px;transform:translateX(-50%)}
+.ub-lazo svg{display:block;width:100%;overflow:visible}
+.ub-lazo path{fill:none;stroke:var(--acento);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ub-txt{font-weight:200;font-size:clamp(26px,4.4vw,36px);line-height:1;letter-spacing:-.03em}
+.ub-txt em{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:300;color:var(--acento);letter-spacing:-.01em}
+.ub-cta{flex:none;font-size:10px;letter-spacing:.26em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.unbox:hover .ub-tapa,.unbox:focus-visible .ub-tapa{transform:translateY(-6px) rotate(-2deg)}
+.unbox[aria-expanded="true"] .ub-tapa{transform:translate(-2px,-16px) rotate(-5deg)}
+.unbox[aria-expanded="true"] .ub-cta{border-color:transparent;color:var(--soft)}
+.ub-cont{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s ease}
+.ub-cont>div{overflow:hidden}
+.ub-cont.on{grid-template-rows:1fr}
+.ub-k{margin-top:26px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+.ub-grupo{margin-top:22px}
+.ub-g{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;border-bottom:1px solid var(--ink);font-weight:400}
+.ub-g em{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;font-size:32px;line-height:1;color:var(--acento)}
+.ub-g span{font-size:10px;letter-spacing:.24em;color:var(--soft)}
+.ub-lista{list-style:none}
+.ub-lista li{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.ub-cont.on .ub-lista li{opacity:1;transform:none}
+.ub-lista b{font-weight:500}
+.ub-d{font-weight:300;color:#555}
+.ub-extras{list-style:none;margin-top:22px;padding:16px 18px;background:#f4f0ea}
+.ub-extras li{font-size:14px;font-weight:500;line-height:1.9;color:var(--acento)}
+.ub-nota{margin-top:14px;font-size:13px;line-height:1.5;color:var(--soft)}
+@media (max-width:560px){.ub-caja{min-height:120px;padding:18px 16px 16px calc(16% + 34px);flex-direction:column;align-items:flex-start}.ub-lazo{width:60px}}
+@media (prefers-reduced-motion:reduce){.ub-tapa,.ub-cont,.ub-lista li{transition:none}}
 
 /* ---------- Responsive ---------- */
 @media (max-width:760px){
   .indice{grid-template-columns:repeat(2,1fr)}
-  .vit{flex-basis:76vw}
+  .escaparate{margin:0 0 72px}
+  .esc-cab{padding:0;justify-content:space-between}
+  .esc-nav,.esc-barra{display:none}
+  .esc-pista{display:grid;grid-template-columns:1fr 1fr;gap:14px;overflow:visible;padding:0}
+  .esc-pista::after{display:none}
+  .vit{flex:none;width:auto;margin:0 !important}
+  .vit:last-child:nth-child(odd){grid-column:1 / -1}
+  .vit:last-child:nth-child(odd) .vit-card{aspect-ratio:auto;min-height:190px}
+  .vit-card{padding:13px 13px 14px}
+  .vt-num,.vit-nuevo{font-size:7.5px}
+  .vit-nuevo{padding:4px 6px 3px}
+  .vt-ico{width:38px;height:38px}
+  .vt-ico svg{width:24px;height:24px}
+  .vt-nom{font-size:19px}
+  .vt-pie{margin-top:12px;padding-top:9px;gap:4px}
+  .vt-fecha{font-size:8.5px;letter-spacing:.16em}
+  .vt-est{font-size:7px;letter-spacing:.14em}
+  .cal{margin-top:8px}
   :root{--hilo:7vh;--asis-x:18px}
   .top{justify-content:flex-start;padding-right:80px}
   .logo{width:min(300px,62vw)}
@@ -170,6 +287,27 @@ a.ag:hover .ag-tit{text-decoration:underline;text-underline-offset:3px}
   .frase .l > span{transform:none}
   .base{opacity:1}
 }
+
+/* ===== Móvil: Noa discreto y más aire ===== */
+.bola{position:relative}
+.asis-badge{position:absolute;top:10px;right:-2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--acento);color:#fff;font:500 9.5px/17px 'Inter Tight',sans-serif;text-align:center;display:none;box-shadow:0 0 0 2px #fff}
+.asis.pendiente .asis-badge{display:block;animation:latido 1.8s ease-in-out infinite}
+@keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.cartel-fondo{position:fixed;inset:0;z-index:18;background:rgba(17,17,17,.28);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+@media (max-width:760px){
+  :root{--borde:22px;--hilo:3vh;--asis-x:12px}
+  .top{padding-right:58px}
+  .bola{width:44px}
+  .asis-nombre{display:none}
+  .asis{animation:none}   /* quieta en el móvil: más fácil de tocar */
+  .kicker{font-size:9.5px;letter-spacing:.24em;line-height:2}
+  .hero{padding:52px 0 52px}
+  body.noa-abierta .cartel-fondo{opacity:1;visibility:visible}
+  .cartel{left:0;right:0;bottom:0;width:auto;max-height:62vh;overflow:auto;border:0;border-top:1px solid var(--ink);padding:22px 22px 0;box-shadow:0 -20px 50px rgba(0,0,0,.18)}
+  .c-tit{font-size:24px}
+}
+/* cifras normales en la cursiva (evita que "0" parezca una "o") */
+em{font-variant-numeric:lining-nums}
 </style>
 </head>
 <body>
@@ -212,10 +350,23 @@ a.ag:hover .ag-tit{text-decoration:underline;text-underline-offset:3px}
   </footer>
 </div>
 
+<div class="ces" id="ces" role="dialog" aria-modal="true" aria-labelledby="cesT">
+  <div class="ces-in">
+    <button class="ces-x" id="cesX" aria-label="Cerrar">×</button>
+    <p class="ces-k">Navidad 2026 · Plataforma Europa</p>
+    <h2 class="ces-t" id="cesT"></h2>
+    <div id="cesExtra"></div>
+    <ol class="ces-pasos" id="cesPasos"></ol>
+    <p class="ces-cierre" id="cesCierre"></p>
+    <button class="ces-ok" id="cesOk">Entendido</button>
+  </div>
+</div>
+
 <!-- Asistente -->
 <div class="asis" id="asis">
   <div class="hilo"></div>
   <button class="bola" id="bola" aria-label="Ver novedades">
+    <span class="asis-badge" id="asisBadge"></span>
     <svg viewBox="0 0 80 96" aria-hidden="true">
       <circle cx="40" cy="4.5" r="3.5" fill="none" stroke="#111" stroke-width="1.1"/>
       <rect x="32" y="8" width="16" height="9.5" rx="1.5" fill="#9b1c25" stroke="#111" stroke-width="1.1"/>
@@ -236,12 +387,13 @@ a.ag:hover .ag-tit{text-decoration:underline;text-underline-offset:3px}
   <span class="asis-nombre" id="asisNombre"></span>
 </div>
 
+<div class="cartel-fondo" id="cartelFondo"></div>
 <aside class="cartel" id="cartel" aria-live="polite">
   <span class="flecha"></span>
   <div class="c-cab"><span id="cEvento"></span><span class="c-nuevo" id="cNuevo"></span><button class="c-x" id="cX" aria-label="Cerrar">×</button></div>
   <p class="c-tit" id="cTit"></p>
   <p class="c-txt" id="cTxt"></p>
-  <div class="c-pie"><span id="cFecha"></span><div class="c-puntos" id="cPuntos"></div><span id="cLink"></span></div>
+  <div class="c-pie"><span id="cFecha"></span><div class="c-nav"><button class="c-flecha" id="cAnt" aria-label="Aviso anterior">‹</button><div class="c-puntos" id="cPuntos"></div><button class="c-flecha" id="cSig" aria-label="Aviso siguiente">›</button></div><span id="cLink"></span></div>
   <span class="c-prog" id="cProg"></span>
 </aside>
 
@@ -270,9 +422,41 @@ const CONFIG = {
   // Carteles del asistente. Se muestran del más reciente al más antiguo.
   // enlace: deja "" si todavía no hay página del evento.
   avisos: [
+    { fecha: "2026-12-10", evento: "Mercado km 0",
+      titulo: "Esta Navidad, regala Km0",
+      texto: "21 y 22 de diciembre en la Plaza: dulces de obrador, chocolate ecológico, velas artesanas y flores de Pascua.",
+      enlace: "mercado-km0.html" },
+    { fecha: "2026-12-09", evento: "Mercadillo Solidario", importante: true,
+      titulo: "¡Reserva libre en el Mercadillo!",
+      texto: "Abrimos las plazas de forma libre: solo o con acompañante, y puedes repetir. Recuerda confirmar el email para activar tu QR.",
+      enlace: "#reservas-mercadillo" },
+    { fecha: "2026-12-04", evento: "Solidary Talent",
+      titulo: "Cartel completo",
+      texto: "Tus compañeros suben al escenario del Mercadillo del 10 al 18 de diciembre. ¡Mira el line-up!",
+      enlace: "mercadillo.html#solidary-talent" },
+    { fecha: "2026-12-04", evento: "Fiesta infantil", importante: true,
+      titulo: "Fiesta infantil: aforo completo",
+      texto: "¡Gracias por inscribiros! Ya se han cubierto todas las plazas. Nos vemos el 20 de diciembre.",
+      enlace: "fiesta.html#insc" },
+    { fecha: "2026-12-03", evento: "Puertas Abiertas",
+      titulo: "Puertas Abiertas: plazas completas",
+      texto: "¡Gracias por inscribiros! En los próximos días confirmaremos por correo electrónico quién tiene plaza concedida.",
+      enlace: "puertas-abiertas.html#insc" },
+    { fecha: "2026-12-01", evento: "Mercadillo Solidario",
+      titulo: "Reserva tu plaza en el Mercadillo",
+      texto: "Dos fases: mañana, miércoles 2 a las 11:00, para venir solo el 10 o el 11. El viernes 4 a las 11:00, para venir con acompañante del 14 al 18. Importante: confirma el email que recibirás para activar tu QR.",
+      enlace: "#reservas-mercadillo" },
+    { fecha: "2026-11-20", evento: "Cesta de Navidad",
+      titulo: "¿Quieres saber qué lleva la Cesta de Navidad?",
+      texto: "Ya puedes descubrirlo: ábrela y mira todo lo que te espera este año.",
+      enlace: "#cesta-navidad/contenido" },
+    { fecha: "2026-11-10", evento: "Mercadillo Solidario",
+      titulo: "Voluntariado: hasta el 15 de noviembre",
+      texto: "Si quieres echar una mano en el Mercadillo, apúntate antes del 15 de noviembre.",
+      enlace: "mercadillo.html" },
     { fecha: "2026-10-21", evento: "Mercadillo Solidario",
       titulo: "Del 10 al 18 de diciembre",
-      texto: "Reserva estos días. Muy pronto, toda la información sobre voluntariado, Fila Cero y el proyecto solidario.",
+      texto: "Reserva estos días. Apúntate como voluntario hasta el 15 de noviembre y conoce Solidary Talent, Percha Zero y el proyecto al que ayudamos.",
       enlace: "mercadillo.html" },
     { fecha: "2026-10-20", evento: "Fiesta infantil",
       titulo: "Guarda la fecha: 20 de diciembre",
@@ -284,26 +468,123 @@ const CONFIG = {
       enlace: "" }
   ],
 
-  // Calendario. tipo: "evento" o "inscripcion".
+  // Calendario. tipo: "evento" o "inscripcion" (plazo). etiqueta: texto opcional del tipo en la agenda.
   // Eventos de varios días: inicio + fin. Inscripción: el círculo se marca en la fecha de fin.
   calendario: [
+    { tipo: "evento", titulo: "Abren las inscripciones de la Fiesta infantil · 12:00", inicio: "2026-12-04", enlace: "fiesta.html" },
+    { tipo: "inscripcion", etiqueta: "Fecha límite", titulo: "Voluntariado del Mercadillo Solidario", inicio: "2026-10-21", fin: "2026-11-15", enlace: "mercadillo.html" },
+    { tipo: "inscripcion", etiqueta: "Venta plantilla indefinida", titulo: "Lotería de Navidad nº 39.637", inicio: "2026-11-06", fin: "2026-11-30", enlace: "#loteria-navidad" },
+    { tipo: "evento", titulo: "Lotería: venta libre para todo el mundo", inicio: "2026-12-01", enlace: "#loteria-navidad" },
+    { tipo: "evento", titulo: "Abren las reservas del Mercadillo · Fase 1 (10 y 11 dic, individual) · 11:00", inicio: "2026-12-02", enlace: "#reservas-mercadillo" },
+    { tipo: "evento", titulo: "Abren las reservas del Mercadillo · Fase 2 (14–18 dic, con acompañante) · 11:00", inicio: "2026-12-04", enlace: "#reservas-mercadillo" },
     { tipo: "evento", titulo: "Mercadillo Solidario", inicio: "2026-12-10", fin: "2026-12-18", enlace: "mercadillo.html" },
-    { tipo: "evento", titulo: "Fiesta infantil de Navidad", inicio: "2026-12-20", enlace: "fiesta.html" },
+    { tipo: "evento", titulo: "Empieza la entrega de la Cesta de Navidad", inicio: "2026-12-15", enlace: "#cesta-navidad" },
+    { tipo: "evento", titulo: "Fiesta infantil", inicio: "2026-12-20", enlace: "fiesta.html" },
+    { tipo: "evento", titulo: "Sorteo de la Lotería de Navidad", inicio: "2026-12-22", enlace: "#loteria-navidad" },
+    { tipo: "evento", titulo: "Abren las inscripciones de Puertas Abiertas · 11:00", inicio: "2026-12-03", enlace: "puertas-abiertas.html#insc" },
     { tipo: "evento", titulo: "Jornadas de puertas abiertas", inicio: "2026-12-21", fin: "2026-12-22", enlace: "puertas-abiertas.html" },
-    // EJEMPLO — sustituir por el plazo real o borrar esta línea:
-    { tipo: "inscripcion", titulo: "Inscripción fiesta infantil · ejemplo", inicio: "2026-11-16", fin: "2026-11-30", enlace: "" }
+    { tipo: "evento", titulo: "El Mercado km 0", inicio: "2026-12-21", fin: "2026-12-22", enlace: "mercado-km0.html" },
+    { tipo: "inscripcion", etiqueta: "Fecha límite", titulo: "Recoger la Cesta de Navidad", inicio: "2026-12-15", fin: "2026-12-30", enlace: "#cesta-navidad" }
   ],
 
   // Eventos aún sin fecha (aparecen bajo el calendario)
-  sinFecha: ["El Mercado km 0"],
+  sinFecha: [],
 
-  // Índice de eventos de la home. imagen: ruta a una foto (ej. "img/mercadillo.jpg").
-  // Mientras esté vacía se muestra una ilustración. enlace: vacío hasta que exista la página.
+  // Eventos de la home. inicio/fin: "AAAA-MM-DD" (vacío = por anunciar).
+  // estado: texto opcional (ej. "Inscripciones abiertas"); si está vacío se calcula con la fecha.
+  // nombre: *palabra* = cursiva. imagen: opcional; si se pone, sustituye a la tarjeta tipográfica.
+  // Ficha de la Lotería de Navidad (se abre al pulsar su tarjeta). numero: se muestra como un décimo.
+  // Ficha de reservas del Mercadillo (enlace #reservas-mercadillo). Cada fase se activa sola a su hora.
+  // Para probar los botones antes de la hora: añade ?prueba a la dirección (index.html?prueba#reservas-mercadillo).
+  reservas: {
+    titulo: "Reserva tu plaza en el *Mercadillo*",
+    intro: "Abrimos las reservas de forma libre: elige día y pase, solo o con acompañante, y repite las veces que quieras. Importante: después de reservar, confirma el email que recibirás. Sin confirmar, tu plaza no queda reservada.",
+    enlace: "https://www.nabegos.com/inditex2026/landing/",
+    fases: [
+      { nombre: "Reserva libre", tipo: "Todos los días", dias: "Del 10 al 18 *de diciembre*", quien: "Solo o con un acompañante mayor de edad. Puedes repetir: haz tantas reservas como quieras.",
+        abre: "2026-12-09T11:30", abreTxt: "miércoles 9 dic", hasta: "2026-12-18" }
+    ],
+    nota: [
+      "**Puedes repetir** tanto de forma individual como con acompañante, mientras queden plazas.",
+      "**No pueden venir menores de edad**, ni solos ni como acompañantes."
+    ],
+    // Pasos para reservar (se muestran debajo de las fases)
+    pasos: [
+      { t: "Reserva tu día y tu pase", d: "Entra en la web de reservas y elige el día y el pase que prefieras, solo o con acompañante." },
+      { t: "Confirma el email que te llega", d: "Al reservar recibirás un email. Tienes que confirmarlo para que se active tu código QR. Si no lo confirmas, tu plaza no queda reservada.", destaca: "Sin confirmar no hay plaza" },
+      { t: "Guarda tu QR", d: "Una vez confirmado, tu QR queda activo. Es tu entrada al Mercadillo. Si vienes con acompañante, el mismo QR sirve para los dos." }
+    ],
+    cierre: "¡Te esperamos!"
+  },
+
+  loteria: {
+    titulo: "Lotería de *Navidad*",
+    numero: "39637",
+    pie: "Sorteo Extraordinario de Navidad · 22 de diciembre",
+    pasos: [
+      { t: "Dónde comprarla", d: "Ya está disponible el número de Lotería de Navidad de Plataforma Europa en la Administración nº 1 de Zaragoza.", destaca: "C/ Coso, 23 · Zaragoza" },
+      { t: "Del 6 al 30 de noviembre: plantilla indefinida", d: "Venta abierta para todos los empleados con contrato indefinido, desde el 6 de noviembre a las 16:00 h hasta el 30 de noviembre. Limitado a un décimo por persona. Es imprescindible presentar documento de identificación para su compra." },
+      { t: "Desde el 1 de diciembre: venta libre", d: "A partir del 1 de diciembre, venta libre para todo el mundo." }
+    ],
+    cierre: "¡Suerte!"
+  },
+
+  // Instrucciones de la Cesta de Navidad (se abren al pulsar su tarjeta)
+  cesta: {
+    titulo: "Tu *Cesta de Navidad*",
+    pasos: [
+      { t: "Del 15 al 30 de diciembre", d: "Las cestas se entregarán a partir del 15 de diciembre. Este año, para poder reflejar su cotización, tendrás que recogerla como fecha límite el 30 de diciembre.", destaca: "Fecha límite: 30 de diciembre" },
+      { t: "Identifícate en la PDA", d: "Para recogerla, en las PDA que habrá ubicadas en cada sección podrás escanear tu código QR de Inet, pasar tu tarjeta de empleado o introducir tu número de empleado. Las tres opciones son válidas." },
+      { t: "¿La recoge un compañero?", d: "Si tu cesta va a recogerla un compañero o compañera, solo tienes que rellenar este formulario de autorización. Cuando vaya a recogerla, tu compañero firmará un documento en la sección.",
+        enlace: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tr3oyHyO1UG8QTf_88M7dSTbe2V-I75FnEnP5v6Sp9RUM1o1UFdLSVNZOEpNNVpWS1hBQUpUT0hPMy4u", boton: "Rellenar autorización" }
+    ]
+    // destaca: texto resaltado en rojo bajo el paso. enlace + boton: añade un botón que abre ese enlace.
+    ,
+    // Contenido de la cesta: botón "unboxing". Si "grupos" está vacío, el botón no aparece.
+    // Enlace directo con la caja ya abierta: #cesta-navidad/contenido
+    contenido: {
+      pregunta: "¿Qué lleva|*tu cesta?*",
+      titulo: "Qué contiene la cesta",
+      grupos: [
+        { nombre: "Dulce", productos: [
+          { nombre: "Turrón Jijona", detalle: "Alta Selección · 250gr" },
+          { nombre: "Turrón de Alicante", detalle: "Alta Selección · 250gr" },
+          { nombre: "Turrón Yema Tostada", detalle: "Alta Selección · 250gr" },
+          { nombre: "Polvorón Obrador Almendra", detalle: "Artesano Gamito · 200gr" },
+          { nombre: "Moscovitas", detalle: "Rialto · 80gr" },
+          { nombre: "Crema de Cacahuete", detalle: "La Original · 200gr" },
+          { nombre: "Galletas Mantequilla", detalle: "Pandejuevo · 130gr" },
+          { nombre: "Bombones Cacao y Frambuesa", detalle: "Doriel · 120gr" },
+          { nombre: "Miel", detalle: "Artesanal · 300gr" }
+        ]},
+        { nombre: "Salado", productos: [
+          { nombre: "Xmas Chicken Galo", detalle: "Celta Premium · 2,4kg" },
+          { nombre: "Paté de Centollo y Buey", detalle: "La Curiosa · 80gr" },
+          { nombre: "Sardinillas 8-14 en AOVE Eco", detalle: "Fish& Chic · 115gr" },
+          { nombre: "Bonito del Norte en AOVE", detalle: "Yurrita · 315gr" },
+          { nombre: "Queso Oveja Semi + Viejo", detalle: "Quevedo · 400gr" },
+          { nombre: "Chorizo + Salchichón Ibérico Bellota", detalle: "Isidro González · 650gr" },
+          { nombre: "Almendra Tostada Sin Piel", detalle: "La Despensa del Lujo · 200gr" },
+          { nombre: "AOVE Urzante", detalle: "Variedad Koroneiki · 50cl" }
+        ]},
+        { nombre: "Bebidas", productos: [
+          { nombre: "Vino Blanco Sauvignon & Godello", detalle: "Marqués de Riscal · 75cl" },
+          { nombre: "Vino Tinto Reserva Edición Risk All", detalle: "Marqués de Riscal · 75cl" },
+          { nombre: "Champagne Cuvée Premium Brut", detalle: "Malard · 75cl" }
+        ]}
+      ],
+      extras: ["Detalle Adorno Zara Home", "Caja Cartón Reciclado Inditex", "Bolsa Textil Reciclado"],
+      nota: ""
+    }
+  },
+
   eventos: [
-    { nombre: "Mercadillo Solidario", fecha: "10–18 dic", imagen: "", ilustracion: "percha", enlace: "mercadillo.html" },
-    { nombre: "Fiesta infantil de Navidad", fecha: "20 dic", imagen: "", ilustracion: "corona", enlace: "fiesta.html" },
-    { nombre: "Jornadas de puertas abiertas", fecha: "21–22 dic", imagen: "", ilustracion: "almacen", enlace: "puertas-abiertas.html" },
-    { nombre: "El Mercado km 0", fecha: "Por anunciar", imagen: "", ilustracion: "dulce", enlace: "mercado-km0.html" }
+    { nombre: "Lotería de *Navidad*", inicio: "2026-11-06", fin: "2026-11-30", estado: "Nº 39.637 · a la venta", imagen: "", ilustracion: "decimo", ficha: "loteria" },
+    { nombre: "Mercadillo *Solidario*", inicio: "2026-12-10", fin: "2026-12-18", estado: "Reserva libre", imagen: "", ilustracion: "percha", enlace: "mercadillo.html" },
+    { nombre: "Cesta de *Navidad*", inicio: "2026-12-15", fin: "2026-12-30", estado: "Recógela antes del 30", imagen: "", ilustracion: "cesta", ficha: "cesta" },
+    { nombre: "Fiesta *infantil*", inicio: "2026-12-20", fin: "", estado: "Aforo completo", imagen: "", ilustracion: "corona", enlace: "fiesta.html" },
+    { nombre: "Puertas *Abiertas*", inicio: "2026-12-21", fin: "2026-12-22", estado: "Plazas completas", imagen: "", ilustracion: "almacen", enlace: "puertas-abiertas.html" },
+    { nombre: "Mercado *km 0*", inicio: "2026-12-21", fin: "2026-12-22", estado: "En la Plaza · 10–16 h", imagen: "", ilustracion: "dulce", enlace: "mercado-km0.html" }
   ],
 
   nieve: true
@@ -335,7 +616,9 @@ const CONFIG = {
   const minM = Math.min(...meses), maxM = Math.max(...meses);
   const prox = items.filter(i => i.b >= hoy).sort((x, y) => x.a - y.a);
   const ref = prox.find(i => i.tipo === 'evento') || prox[0] || items[0];
-  let mes = mIdx(ref.a < hoy && ref.b >= hoy ? hoy : ref.a);
+  // Si hay algo en curso hoy (p. ej. la venta de lotería), empieza en el mes actual
+  const enCurso = items.some(i => i.a <= hoy && i.b >= hoy);
+  let mes = mIdx(enCurso || (ref.a < hoy && ref.b >= hoy) ? hoy : ref.a);
   const MES = d => new Intl.DateTimeFormat('es-ES', { month:'short' }).format(d).replace('.', '').toUpperCase();
 
   function fechaAg(it) {
@@ -376,7 +659,7 @@ const CONFIG = {
 
     const delMes = items.filter(i => mIdx(i.a) <= mes && mIdx(i.b) >= mes).sort((p, q) => p.a - q.a);
     $('calAg').innerHTML = delMes.length ? delMes.map(it => {
-      const fa = fechaAg(it), tipo = it.tipo === 'evento' ? 'Evento' : 'Plazo de inscripción';
+      const fa = fechaAg(it), tipo = it.etiqueta || (it.tipo === 'evento' ? 'Evento' : 'Plazo de inscripción');
       const inner = `<span class="ag-f"><b>${fa.b}</b><small>${fa.s}</small></span>
         <span><span class="ag-tit">${esc(it.titulo)}</span><span class="ag-tp"><i class="sw ${it.tipo === 'evento' ? 'ev' : 'in'}"></i>${tipo}</span></span>`;
       const cls = 'ag' + (it.b < hoy ? ' pasado' : '');
@@ -413,13 +696,15 @@ const CONFIG = {
     // Nave central con un silo bajo a cada lado; todos con tejado plano
     almacen: '<path d="M8 70 H92"/><path d="M31 70 V42 H69 V70"/><path d="M44 70 V58 H56 V70"/><path d="M15 70 V53 H27 V70"/><path d="M15 61.5 H27"/><path d="M73 70 V53 H85 V70"/><path d="M73 61.5 H85"/>',
     // Croissant: media luna con gajos y puntas hacia abajo
+    decimo:  '<path d="M16 32 H84 V68 H16 Z"/><path d="M32 32 V68" stroke-dasharray="3 4"/><path d="M42 46 H74 M42 56 H64"/>',
+    cesta:   '<path d="M18 48 H82 L74 80 H26 Z"/><path d="M30 48 Q50 14 70 48"/><path d="M22 60 H78 M24 70 H76 M40 48 L42 80 M60 48 L58 80"/>',
     dulce:   '<path d="M14 66 Q14.5 54.6 26 48 Q29.4 36 40 36 Q50 28 60 36 Q70.6 36 74 48 Q85.5 54.6 86 66 Q50 50 14 66 Z"/><path d="M26 48 Q31 54 32 60 M40 36 Q43 47 43 58.4 M60 36 Q57 47 57 58.4 M74 48 Q69 54 68 60"/>'
   };
 
   // Novedad automática: el último aviso de Noa que enlaza a ese evento, si es de los últimos 7 días
   const novedad = e => {
-    if (!e.enlace) return null;
-    const av = CONFIG.avisos.filter(a => a.enlace === e.enlace && (hoy - parse(a.fecha)) / 864e5 <= 7)
+    const link = e.enlace || (e.ficha ? '#' + e.ficha + '-navidad' : ''); if (!link) return null;
+    const av = CONFIG.avisos.filter(a => a.enlace && (a.enlace === link || a.enlace.startsWith(link + '/')) && (hoy - parse(a.fecha)) / 864e5 <= 7)
       .sort((x, y) => y.fecha.localeCompare(x.fecha));
     return av[0] || null;
   };
@@ -427,19 +712,128 @@ const CONFIG = {
   const lista = CONFIG.eventos.map((e, n) => ({ e, n, nov: novedad(e) }))
     .sort((a, b) => (b.nov ? 1 : 0) - (a.nov ? 1 : 0) || a.n - b.n);
   const pista = $('escPista');
-  pista.innerHTML = lista.map(({ e, nov }) => {
+  const MES3 = d => new Intl.DateTimeFormat('es-ES', { month:'short' }).format(d).replace('.', '');
+  const MESL = d => new Intl.DateTimeFormat('es-ES', { month:'long' }).format(d);
+  function fechaGrande(e) {
+    if (!e.inicio) return { dia: 'Pronto', mes: 'Fecha por anunciar', pronto: true };
+    const a = parse(e.inicio), b = e.fin ? parse(e.fin) : a;
+    if (e.desde) return { dia: String(a.getDate()), mes: 'Desde el ' + a.getDate() + ' de ' + MESL(a) };
+    if (+a === +b) return { dia: String(a.getDate()), mes: MESL(a) };
+    if (a.getMonth() === b.getMonth()) return { dia: a.getDate() + '–' + b.getDate(), mes: MESL(a) };
+    return { dia: a.getDate() + '–' + b.getDate(), mes: MESL(a).slice(0,3) + ' – ' + MESL(b).slice(0,3) };
+  }
+  function estadoEv(e) {
+    if (e.estado) return { t: e.estado, vivo: true };
+    if (!e.inicio) return { t: 'Muy pronto', vivo: false };
+    const a = parse(e.inicio), b = e.fin ? parse(e.fin) : a;
+    if (hoy > b) return { t: 'Finalizado', vivo: false };
+    if (hoy >= a) return { t: 'Hoy · en curso', vivo: true };
+    const d = Math.round((a - hoy) / 864e5);
+    return { t: d === 1 ? 'Mañana' : 'Faltan ' + d + ' días', vivo: d <= 7 };
+  }
+  pista.innerHTML = lista.map(({ e, n, nov }) => {
     const tag = e.enlace ? 'a' : 'div';
-    const img = e.imagen ? `<img src="${esc(e.imagen)}" alt="" loading="lazy">` : `<svg viewBox="0 0 100 100" aria-hidden="true">${GLIFOS[e.ilustracion] || ''}</svg>`;
+    const f = fechaGrande(e), st = estadoEv(e);
+    const fechaTxt = !e.inicio ? 'Fecha por anunciar'
+      : e.desde ? 'Desde el ' + f.dia + ' ' + MES3(parse(e.inicio))
+      : f.dia.replace('–', ' — ') + ' ' + MES3(parse(e.fin || e.inicio));
+    const nombre = esc(e.nombre).replace(/\*(.+?)\*/g, '<em>$1</em>');
+    const cuerpo = e.imagen ? `<img src="${esc(e.imagen)}" alt="">` : `
+        <div class="vt-top">
+          ${nov ? '<span class="vit-nuevo">Nuevo</span>' : `<span class="vt-num">${String(n + 1).padStart(2, '0')}</span>`}
+          <span class="vt-ico"><svg viewBox="0 0 100 100" aria-hidden="true">${GLIFOS[e.ilustracion] || ''}</svg></span>
+        </div>
+        <h3 class="vt-nom">${nombre}</h3>
+        <div class="vt-pie">
+          <span class="vt-fecha">${esc(fechaTxt)}</span>
+          <span class="vt-est${st.vivo ? ' vivo' : ''}">${esc(st.t)}</span>
+        </div>`;
+    if (e.ficha) return `<a class="vit" href="#${esc(e.ficha)}-navidad" data-ficha="${esc(e.ficha)}"><div class="vit-card">${cuerpo}</div></a>`;
     return `<${tag} class="vit"${e.enlace ? ` href="${esc(e.enlace)}"` : ''}>
-      <div class="vit-img">${img}${nov ? '<span class="vit-nuevo">Nuevo</span>' : ''}</div>
-      <div class="vit-pie"><span class="vit-nom">${esc(e.nombre)}</span><span class="vit-fec">${esc(e.fecha)}</span></div>
-      ${nov ? `<span class="vit-nov">${esc(nov.titulo)}</span>` : ''}</${tag}>`;
+      <div class="vit-card">${cuerpo}</div>
+      </${tag}>`;
   }).join('');
   $('escNum').textContent = String(lista.length).padStart(2, '0');
+  pista.style.setProperty('--n', lista.length);
+
+  /* ---------- Paneles: Cesta de Navidad y Lotería ---------- */
+  // Cada panel se abre con su enlace (#cesta-navidad, #loteria-navidad): tarjeta, calendario o enlace directo
+  const ces = $('ces');
+  const FICHAS = { 'cesta-navidad': CONFIG.cesta, 'loteria-navidad': CONFIG.loteria, 'reservas-mercadillo': CONFIG.reservas };
+  function pintaFicha(C) {
+    $('cesT').innerHTML = esc(C.titulo).replace(/\*(.+?)\*/g, '<em>$1</em>');
+    $('cesExtra').innerHTML = C.numero ? `<div class="decimo"><span class="dec-talon"><span>Navidad 2026</span></span>
+      <div class="dec-cuerpo"><div class="dec-k">Jugamos con el número</div><div class="dec-num">${esc(C.numero)}</div>${C.pie ? `<div class="dec-pie">${esc(C.pie)}</div>` : ''}</div></div>` : '';
+    $('cesPasos').innerHTML = C.pasos.map((s, k) => {
+      const extra = (s.destaca ? `<div class="ces-dest">${esc(s.destaca)}</div>` : '')
+        + (s.enlace ? `<a class="ces-btn" href="${esc(s.enlace)}" target="_blank" rel="noopener">${esc(s.boton || 'Abrir')} →</a>` : '');
+      return `<li><span class="ces-n">${k + 1}</span><div><div class="ces-pt">${esc(s.t)}</div><div class="ces-pd">${esc(s.d)}</div>${extra}</div></li>`;
+    }).join('');
+    $('cesCierre').textContent = C.cierre || '';
+    if (C.fases) {
+      const ahora = new Date(), prueba = /[?&]prueba\b/.test(location.search);
+      const neg = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+      $('cesExtra').innerHTML = (C.intro ? `<p class="fase-quien" style="margin-top:22px">${esc(C.intro)}</p>` : '') + '<div class="fases">' + C.fases.map(f => {
+        const ab = new Date(f.abre), fin = new Date(f.hasta + 'T23:59');
+        const est = ahora > fin ? 'fin' : (ahora >= ab || prueba) ? 'on' : 'pre';
+        const dd = Math.ceil((new Date(ab.getFullYear(), ab.getMonth(), ab.getDate()) - new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate())) / 864e5);
+        const st = est === 'fin' ? 'Cerrada' : est === 'on' ? 'Abierta' : dd === 0 ? 'Abre hoy' : dd === 1 ? 'Abre mañana' : 'Abre en ' + dd + ' días';
+        return `<div class="fase ${est}"><div class="fase-top"><span class="fase-k"><b>${esc(f.nombre)}</b> · ${esc(f.tipo)}</span><span class="fase-st">${st}</span></div>
+          <div class="fase-dias">${esc(f.dias).replace(/\*(.+?)\*/g, '<em>$1</em>')}</div>
+          <div class="fase-quien">${esc(f.quien)}</div>
+          <div class="fase-abre"><span>Reservas desde el <b>${esc(f.abreTxt)}</b></span></div>
+          ${est === 'on' && C.enlace ? `<a class="ces-btn" href="${esc(C.enlace)}" target="_blank" rel="noopener">Reservar plaza →</a>` : ''}</div>`;
+      }).join('') + '</div>' + [].concat(C.nota || []).map(n => `<p class="fase-ojo">${neg(n)}</p>`).join('');
+    }
+    const K = C.contenido;
+    if (K && K.grupos && K.grupos.length) {
+      const lazo = '<svg viewBox="0 0 80 40" aria-hidden="true"><path d="M40 38 C30 18 6 10 8 26 C9 36 30 38 40 38 Z"/><path d="M40 38 C50 18 74 10 72 26 C71 36 50 38 40 38 Z"/><path d="M40 38 L30 40 M40 38 L50 40"/></svg>';
+      $('cesExtra').insertAdjacentHTML('beforeend', `
+        <button class="unbox" id="unbox" aria-expanded="false" aria-controls="ubCont">
+          <span class="ub-tapa"><span class="ub-cinta"></span><span class="ub-lazo">${lazo}</span></span>
+          <span class="ub-caja"><span class="ub-cinta"></span>
+            <span class="ub-txt">${esc(K.pregunta || '¿Qué lleva tu cesta?').replace(/\*(.+?)\*/g, '<em>$1</em>').replace('|', '<br>')}</span>
+            <span class="ub-cta" id="ubCta">Ábrela</span></span>
+        </button>
+        <div class="ub-cont" id="ubCont"><div>
+          <p class="ub-k">${esc(K.titulo || 'Contenido')}</p>
+          ${K.grupos.map((g, j) => `<div class="ub-grupo"><h3 class="ub-g"><em>${esc(g.nombre)}</em><span>${g.productos.length}</span></h3>
+            <ul class="ub-lista">${g.productos.map((x, k) => `<li style="transition-delay:${.2 + j * .15 + k * .04}s"><b>${esc(x.nombre)}</b>${x.detalle ? ` <span class="ub-d">${esc(x.detalle)}</span>` : ''}</li>`).join('')}</ul></div>`).join('')}
+          ${K.extras && K.extras.length ? `<ul class="ub-extras">${K.extras.map(x => `<li>+ ${esc(x)}</li>`).join('')}</ul>` : ''}
+          ${K.nota ? `<p class="ub-nota">${esc(K.nota)}</p>` : ''}
+        </div></div>`);
+      $('unbox').onclick = () => unboxing(!$('ubCont').classList.contains('on'));
+    }
+  }
+  function unboxing(abrir) {
+    const b = $('unbox'); if (!b) return;
+    b.setAttribute('aria-expanded', abrir); $('ubCont').classList.toggle('on', abrir);
+    $('ubCta').textContent = abrir ? 'Cerrar' : 'Ábrela';
+    if (abrir) setTimeout(() => { const box = ces.querySelector('.ces-in'); box.scrollTo({ top: b.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 10, behavior: reduce ? 'auto' : 'smooth' }); }, 350);
+  }
+  const fichaDe = h => FICHAS[h.split('/')[0]] ? h.split('/')[0] : null;
+  function abrirFicha(hash) {
+    const clave = fichaDe(hash), C = FICHAS[clave]; if (!C) return;
+    pintaFicha(C); ces.querySelector('.ces-in').scrollTop = 0;
+    if (hash.endsWith('/contenido')) setTimeout(() => unboxing(true), 650);
+    ces.classList.add('on'); document.body.style.overflow = 'hidden';
+    if (typeof cerrarCartel === 'function') cerrarCartel(); $('cesX').focus();
+  }
+  function cerrarCesta() { ces.classList.remove('on'); document.body.style.overflow = ''; if (fichaDe(location.hash.slice(1))) history.replaceState(null, '', location.pathname + location.search); }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const clave = a.getAttribute('href').slice(1); if (!fichaDe(clave)) return;
+    e.preventDefault(); history.replaceState(null, '', '#' + clave); abrirFicha(clave);
+  });
+  $('cesX').onclick = cerrarCesta; $('cesOk').onclick = cerrarCesta;
+  ces.addEventListener('click', e => { if (e.target === ces) cerrarCesta(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && ces.classList.contains('on')) cerrarCesta(); });
+  if (fichaDe(location.hash.slice(1))) setTimeout(() => abrirFicha(location.hash.slice(1)), 500);
 
   const paso = () => { const v = pista.querySelector('.vit'); return v ? v.getBoundingClientRect().width + 20 : 300; };
   function estadoEsc() {
     const max = pista.scrollWidth - pista.clientWidth;
+    $('indice').classList.toggle('cabe', max <= 2);
     $('escAnt').disabled = pista.scrollLeft <= 2;
     $('escSig').disabled = pista.scrollLeft >= max - 2;
     const vis = pista.clientWidth / pista.scrollWidth;
@@ -464,7 +858,8 @@ const CONFIG = {
     $('asisNombre').textContent = A.nombre;
     const avisos = [...CONFIG.avisos].sort((x, y) => y.fecha.localeCompare(x.fecha));
     const lista = (A.saludo ? [{ saludo: true, evento: A.nombre, titulo: A.saludo.titulo, texto: A.saludo.texto }] : []).concat(avisos);
-    let i = 0, mostrados = 0, timer = null, pausa = false, abierto = false;
+    // manual: el usuario lo ha abierto o tocado → solo se cierra con la × (o Esc) y no avanza solo
+    let i = 0, mostrados = 0, timer = null, pausa = false, abierto = false, manual = false;
 
     const relativo = f => {
       const dias = Math.round((hoy - parse(f)) / 864e5);
@@ -483,15 +878,15 @@ const CONFIG = {
       $('cLink').innerHTML = a.enlace ? `<a href="${esc(a.enlace)}">Ver más</a>` : '';
       $('cPuntos').innerHTML = lista.length > 1 ? lista.map((_, n) => `<button class="${n === i ? 'on' : ''}" data-n="${n}" aria-label="Aviso ${n + 1}"></button>`).join('') : '';
       const p = $('cProg'); p.style.transition = 'none'; p.style.width = '0';
-      if (!pausa && !reduce) requestAnimationFrame(() => requestAnimationFrame(() => { p.style.transition = `width ${A.segundos}s linear`; p.style.width = 'calc(100% + 2px)'; }));
+      if (!pausa && !manual && !reduce) requestAnimationFrame(() => requestAnimationFrame(() => { p.style.transition = `width ${A.segundos}s linear`; p.style.width = 'calc(100% + 2px)'; }));
       asis.classList.remove('salta'); void asis.offsetWidth; asis.classList.add('salta');
     }
-    function abrir(n = 0) { i = n; abierto = true; cartel.classList.add('on'); asis.classList.add('mira'); pinta(); programar(); }
-    function cerrar() { abierto = false; cartel.classList.remove('on'); asis.classList.remove('mira'); clearTimeout(timer); }
-    cerrarCartel = () => { if (abierto) cerrar(); };
+    function abrir(n = 0) { i = n; abierto = true; cartel.classList.add('on'); asis.classList.add('mira'); asis.classList.remove('pendiente'); document.body.classList.add('noa-abierta'); pinta(); programar(); }
+    function cerrar() { abierto = false; cartel.classList.remove('on'); asis.classList.remove('mira'); document.body.classList.remove('noa-abierta'); clearTimeout(timer); }
+    cerrarCartel = () => { if (abierto && !manual) cerrar(); };
     function programar() {
       clearTimeout(timer);
-      if (pausa) return;
+      if (pausa || manual) return;
       timer = setTimeout(() => {
         mostrados++;
         if (A.vueltas && mostrados >= lista.length * A.vueltas) return cerrar();
@@ -499,12 +894,21 @@ const CONFIG = {
       }, A.segundos * 1000);
     }
 
-    $('bola').onclick = () => abierto ? cerrar() : (mostrados = 0, abrir(A.saludo && avisos.length ? 1 : 0));
-    $('cX').onclick = cerrar;
-    $('cPuntos').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { i = +b.dataset.n; pinta(); programar(); } });
+    const ir = n => { manual = true; i = (n + lista.length) % lista.length; pinta(); clearTimeout(timer); const p = $('cProg'); p.style.transition = 'none'; p.style.width = '0'; };
+    // Pulsar a Noa: si está cerrado lo abre; si está abierto pasa al siguiente aviso
+    $('bola').onclick = () => { if (!abierto) { manual = true; mostrados = 0; abrir(A.saludo && avisos.length ? 1 : 0); ir(i); } else ir(i + 1); };
+    $('cX').onclick = () => { manual = false; cerrar(); };
+    $('cAnt').onclick = () => ir(i - 1);
+    $('cSig').onclick = () => ir(i + 1);
+    $('cPuntos').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ir(+b.dataset.n); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && abierto) { manual = false; cerrar(); } });
     cartel.addEventListener('mouseenter', () => { pausa = true; clearTimeout(timer); const p = $('cProg'); p.style.transition = 'none'; });
-    cartel.addEventListener('mouseleave', () => { pausa = false; pinta(); programar(); });
-    setTimeout(() => abrir(0), 1900);
+    cartel.addEventListener('mouseleave', () => { pausa = false; if (!manual) { pinta(); programar(); } });
+    $('cartelFondo').onclick = () => { manual = false; cerrar(); };
+    // En ordenador saluda solo; en móvil no tapa nada: muestra un aviso con el número de novedades
+    $('asisBadge').textContent = avisos.length || '';
+    if (matchMedia('(max-width: 760px)').matches) { if (avisos.length) asis.classList.add('pendiente'); }
+    else setTimeout(() => abrir(0), 1900);
   }
 
   /* ---------- Nieve ---------- */
